@@ -8,6 +8,6 @@ public class Plan implements Gestionable{
     protected double precioBase;
     protected LocalDate fechaInicio;
     protected Cliente cliente;
-    protected
+    protected Estado estado;
 
 }
