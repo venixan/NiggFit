@@ -3,24 +3,24 @@ package cl.duoc.niggfit.model;
 import java.time.LocalDate;
 
 public class PlanAnual extends Plan{
-    private int cuotasSinInteres;
+    private int cuotaSinInteres;
     private int pasesInvitado;
 
     public PlanAnual() {
     }
 
-    public PlanAnual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, String estado, int cuotasSinInteres, int pasesInvitado) {
+    public PlanAnual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, String estado, int cuotaSinInteres, int pasesInvitado) {
         super(idPlan, nombrePlan, precioBase, fechaInicio, estado);
-        this.cuotasSinInteres = cuotasSinInteres;
+        this.cuotaSinInteres = cuotaSinInteres;
         this.pasesInvitado = pasesInvitado;
     }
 
-    public int getCuotasSinInteres() {
-        return cuotasSinInteres;
+    public int getCuotaSinInteres() {
+        return cuotaSinInteres;
     }
 
-    public void setCuotasSinInteres(int cuotasSinInteres) {
-        this.cuotasSinInteres = cuotasSinInteres;
+    public void setCuotaSinInteres(int cuotaSinInteres) {
+        this.cuotaSinInteres = cuotaSinInteres;
     }
 
     public int getPasesInvitado() {
