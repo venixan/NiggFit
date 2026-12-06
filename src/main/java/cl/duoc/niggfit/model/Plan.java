@@ -3,7 +3,7 @@ package cl.duoc.niggfit.model;
 import java.time.LocalDate;
 import java.util.Date;
 
-public abstract class Plan {
+public abstract class Plan implements Gestionable {
 
 
     private String idPlan;
@@ -62,5 +62,20 @@ public abstract class Plan {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+//Metodo para verificar cuantos días le queda de plan al cliente
+    @Override
+    public Long calcularDiasRestantes() {
+        LocalDate hoy = LocalDate.now();
+        LocalDate termino = calcularFechaTermino();
+        long dias = 0;
+
+        while (hoy.isBefore(termino)){
+           hoy =  hoy.plusDays(1);
+            dias++;
+        }
+
+        return dias;
     }
 }
