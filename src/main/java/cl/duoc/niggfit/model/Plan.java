@@ -3,24 +3,23 @@ package cl.duoc.niggfit.model;
 import java.time.LocalDate;
 import java.util.Date;
 
-public abstract class Plan implements Gestionable {
+public abstract class Plan implements Gestionable{
+    protected String idPlan;
+    protected String nombrePlan;
+    protected double precioBase;
+    protected LocalDate fechaInicio;
+    protected Cliente cliente;
+    protected Estado estado;
 
-
-    private String idPlan;
-    private String nombrePlan;
-    private double precioBase;
-    private LocalDate fechaInicio;
-    private String estado;
-
-
-    protected Plan() {
+    public Plan() {
     }
 
-    public Plan(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, String estado) {
+    public Plan(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, Cliente cliente, Estado estado) {
         this.idPlan = idPlan;
         this.nombrePlan = nombrePlan;
         this.precioBase = precioBase;
         this.fechaInicio = fechaInicio;
+        this.cliente = cliente;
         this.estado = estado;
     }
 
@@ -28,54 +27,47 @@ public abstract class Plan implements Gestionable {
         return idPlan;
     }
 
-    public String getNombrePlan() {
-        return nombrePlan;
-    }
-
-    public double getPrecioBase() {
-        return precioBase;
-    }
-
-    public LocalDate getFechaInicio() {
-        return fechaInicio;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-
     public void setIdPlan(String idPlan) {
         this.idPlan = idPlan;
+    }
+
+    public String getNombrePlan() {
+        return nombrePlan;
     }
 
     public void setNombrePlan(String nombrePlan) {
         this.nombrePlan = nombrePlan;
     }
 
+    public double getPrecioBase() {
+        return precioBase;
+    }
+
     public void setPrecioBase(double precioBase) {
         this.precioBase = precioBase;
+    }
+
+    public LocalDate getFechaInicio() {
+        return fechaInicio;
     }
 
     public void setFechaInicio(LocalDate fechaInicio) {
         this.fechaInicio = fechaInicio;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
+    public Cliente getCliente() {
+        return cliente;
     }
 
-//Metodo para verificar cuantos días le queda de plan al cliente
-    @Override
-    public Long calcularDiasRestantes() {
-        LocalDate hoy = LocalDate.now();
-        LocalDate termino = calcularFechaTermino();
-        long dias = 0;
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
 
-        while (hoy.isBefore(termino)){
-           hoy =  hoy.plusDays(1);
-            dias++;
-        }
+    public Estado getEstado() {
+        return estado;
+    }
 
-        return dias;
+    public void setEstado(Estado estado) {
+        this.estado = estado;
     }
 }
