@@ -1,0 +1,87 @@
+/* ===== General ===== */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #f1f5f9;
+}
+
+/* ===== Barra superior ===== */
+.encabezado {
+    -fx-background-color: #1e1b4b;
+}
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* ===== Formulario (izquierda) ===== */
+.scroll-pane {
+    -fx-background: white;
+    -fx-background-color: white;
+}
+.subtitulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #312e81;
+}
+
+/* ===== Campos de entrada ===== */
+.text-field, .combo-box, .date-picker .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #6366f1;
+}
+.date-picker .text-field {
+    -fx-background-radius: 6 0 0 6;
+    -fx-border-radius: 6 0 0 6;
+}
+
+/* ===== Botones ===== */
+.button {
+    -fx-background-color: #4f46e5;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-opacity: 0.85;
+}
+#buttonRegistrar {
+    -fx-background-color: #16a34a;
+}
+#buttonEliminar {
+    -fx-background-color: #dc2626;
+}
+#buttonLimpiar, #buttonListar {
+    -fx-background-color: #64748b;
+}
+
+/* ===== Tabla ===== */
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #312e81;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-cell-size: 32px;
+}
+.table-row-cell:selected {
+    -fx-background-color: #6366f1;
+}
+
+/* ===== Barra inferior ===== */
+.pie {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0 transparent transparent transparent;
+}
