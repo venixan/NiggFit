@@ -2,17 +2,24 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="800.0" prefWidth="1350.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.niggfit.controller.GimnasioController">
+<BorderPane stylesheets="@estilos.css" prefHeight="800.0" prefWidth="1350.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.niggfit.controller.GimnasioController">
 
     <top>
-        <HBox alignment="CENTER">
+        <HBox alignment="CENTER" spacing="12" styleClass="encabezado">
             <padding>
                 <Insets bottom="20" top="20" />
             </padding>
 
-            <Label fx:id="labelTitulo" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="NiggFit - Gestión de Planes" />
+            <ImageView fitHeight="48" fitWidth="48" preserveRatio="true">
+                <image>
+                    <Image url="@logo.png" />
+                </image>
+            </ImageView>
+
+            <Label fx:id="labelTitulo" styleClass="titulo" text="NiggFit - Gestión de Planes" />
         </HBox>
     </top>
 
@@ -25,7 +32,7 @@
                     <Insets bottom="10" left="20" right="20" top="10" />
                 </padding>
 
-                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del cliente" />
+                <Label styleClass="subtitulo" text="Datos del cliente" />
 
                 <Label text="RUT (sin puntos ni DV) y DV" />
                 <HBox spacing="8">
@@ -44,7 +51,7 @@
 
                 <Separator />
 
-                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del plan" />
+                <Label styleClass="subtitulo" text="Datos del plan" />
 
                 <Label text="ID Plan" />
                 <TextField fx:id="textFieldIdPlan" editable="false" />
@@ -129,7 +136,7 @@
                 <Insets bottom="10" left="10" right="20" top="10" />
             </padding>
 
-            <Label fx:id="labelListadoPlanes" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Listado de planes" />
+            <Label fx:id="labelListadoPlanes" styleClass="subtitulo" text="Listado de planes" />
 
             <HBox alignment="CENTER_LEFT" spacing="10">
 
@@ -173,7 +180,7 @@
     </center>
 
     <bottom>
-        <HBox alignment="CENTER_LEFT" spacing="20">
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="pie">
 
             <padding>
                 <Insets bottom="15" left="20" right="20" top="15" />
