@@ -1,6 +1,7 @@
 package cl.duoc.niggfit.model;
 
 import java.time.LocalDate;
+import java.util.Date;
 
 public abstract class Plan implements Gestionable{
     protected String idPlan;

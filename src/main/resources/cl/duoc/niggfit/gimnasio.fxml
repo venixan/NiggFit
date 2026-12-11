@@ -1,16 +1,194 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.niggfit.controller.GimnasioController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane prefHeight="800.0" prefWidth="1350.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.niggfit.controller.GimnasioController">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <top>
+        <HBox alignment="CENTER">
+            <padding>
+                <Insets bottom="20" top="20" />
+            </padding>
+
+            <Label fx:id="labelTitulo" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="NiggFit - Gestión de Planes" />
+        </HBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="320.0">
+
+            <VBox spacing="8.0">
+
+                <padding>
+                    <Insets bottom="10" left="20" right="20" top="10" />
+                </padding>
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del cliente" />
+
+                <Label text="RUT (sin puntos ni DV) y DV" />
+                <HBox spacing="8">
+                    <TextField fx:id="textFieldRut" HBox.hgrow="ALWAYS" promptText="12345678" />
+                    <TextField fx:id="textFieldDvRut" prefColumnCount="1" prefWidth="45.0" promptText="K" />
+                </HBox>
+
+                <Label text="Nombre completo" />
+                <TextField fx:id="textFieldNombreCompleto" />
+
+                <Label text="Teléfono (9 dígitos)" />
+                <TextField fx:id="textFieldTelefono" promptText="912345678" />
+
+                <Label text="Correo electrónico" />
+                <TextField fx:id="textFieldCorreo" promptText="usuario@dominio.cl" />
+
+                <Separator />
+
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del plan" />
+
+                <Label text="ID Plan" />
+                <TextField fx:id="textFieldIdPlan" editable="false" />
+
+                <Label text="Nombre del plan" />
+                <ComboBox fx:id="comboBoxNombrePlan" maxWidth="Infinity" promptText="Seleccione plan" />
+
+                <Label text="Precio base (CLP)" />
+                <TextField fx:id="textFieldPrecioBase" promptText="Ej: 34990" />
+
+                <Label text="Fecha de inicio" />
+                <DatePicker fx:id="datePickerFechaInicio" maxWidth="Infinity" />
+
+                <Label text="Estado" />
+                <ComboBox fx:id="comboBoxEstado" maxWidth="Infinity" />
+
+                <Label text="Tipo de plan" />
+                <ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" promptText="Seleccione tipo" />
+
+                <Separator />
+
+                <VBox fx:id="vboxMensual" spacing="8">
+
+                    <Label text="Renovación automática (cada 30 días)" />
+                    <ComboBox fx:id="comboBoxRenovacion" maxWidth="Infinity" />
+
+                    <Label text="Costo de matrícula (CLP)" />
+                    <TextField fx:id="textFieldCostoMatricula" />
+
+                </VBox>
+
+                <Separator />
+
+                <VBox fx:id="vboxTrimestral" spacing="8">
+
+                    <Label text="Porcentaje de descuento (10 a 25)" />
+                    <TextField fx:id="textFieldPorcentajeDescuento" />
+
+                    <Label text="Sesiones de evaluación (1 a 3)" />
+                    <TextField fx:id="textFieldSesionesEvaluacion" />
+
+                </VBox>
+
+                <Separator />
+
+                <VBox fx:id="vboxAnual" spacing="8">
+
+                    <Label text="Cuotas sin interés" />
+                    <ComboBox fx:id="comboBoxCuotas" maxWidth="Infinity" />
+
+                    <Label text="Pases de invitado al mes (1 a 4)" />
+                    <TextField fx:id="textFieldPasesInvitado" />
+
+                </VBox>
+
+                <Separator />
+
+                <HBox alignment="CENTER" spacing="10">
+
+                    <Button fx:id="buttonRegistrar" maxWidth="Infinity" onAction="#registrarPlan" text="Registrar" HBox.hgrow="ALWAYS" />
+
+                    <Button fx:id="buttonModificar" maxWidth="Infinity" onAction="#modificarPlan" text="Modificar" HBox.hgrow="ALWAYS" />
+
+                </HBox>
+
+                <HBox alignment="CENTER" spacing="10">
+
+                    <Button fx:id="buttonEliminar" maxWidth="Infinity" onAction="#eliminarPlan" text="Eliminar" HBox.hgrow="ALWAYS" />
+
+                    <Button fx:id="buttonLimpiar" maxWidth="Infinity" onAction="#limpiar" text="Limpiar" HBox.hgrow="ALWAYS" />
+
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox spacing="15.0">
+
+            <padding>
+                <Insets bottom="10" left="10" right="20" top="10" />
+            </padding>
+
+            <Label fx:id="labelListadoPlanes" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Listado de planes" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                <Label text="ID Plan" />
+
+                <TextField fx:id="textFieldBuscarId" promptText="Ej: PLN-0001" HBox.hgrow="ALWAYS" />
+
+                <Button fx:id="buttonBuscar" onAction="#buscarPlan" text="Buscar" />
+
+                <Button fx:id="buttonListar" onAction="#listarTodoPlanes" text="Listar todos" />
+
+            </HBox>
+
+            <TableView fx:id="tableViewPlanes" VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="tableColumnIdPlan" prefWidth="80" text="ID" />
+
+                    <TableColumn fx:id="tableColumnNombrePlan" prefWidth="85" text="Plan" />
+
+                    <TableColumn fx:id="tableColumnTipo" prefWidth="95" text="Tipo" />
+
+                    <TableColumn fx:id="tableColumnCliente" prefWidth="230" text="Cliente" />
+
+                    <TableColumn fx:id="tableColumnFechaInicio" prefWidth="90" text="Inicio" />
+
+                    <TableColumn fx:id="tableColumnFechaTermino" prefWidth="90" text="Término" />
+
+                    <TableColumn fx:id="tableColumnDiasRestantes" prefWidth="75" text="Días rest." />
+
+                    <TableColumn fx:id="tableColumnEstado" prefWidth="120" text="Estado" />
+
+                    <TableColumn fx:id="tableColumnMontoTotal" prefWidth="100" text="Monto total" />
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="20">
+
+            <padding>
+                <Insets bottom="15" left="20" right="20" top="15" />
+            </padding>
+
+            <Label fx:id="labelMensaje" text="Sistema preparado" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label text="Total de planes:" />
+
+            <Label fx:id="labelCantidadPlanes" text="0" />
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
+
