@@ -9,8 +9,8 @@ public class PlanAnual extends Plan{
     public PlanAnual() {
     }
 
-    public PlanAnual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, String estado, int cuotaSinInteres, int pasesInvitado) {
-        super(idPlan, nombrePlan, precioBase, fechaInicio, estado);
+    public PlanAnual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, Cliente cliente, Estado estado, int cuotaSinInteres, int pasesInvitado) {
+        super(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado);
         this.cuotaSinInteres = cuotaSinInteres;
         this.pasesInvitado = pasesInvitado;
     }
@@ -34,5 +34,10 @@ public class PlanAnual extends Plan{
     @Override
     public LocalDate calcularFechaTermino() {
         return null;
+    }
+
+    @Override
+    public Long calcularDiasRestantes() {
+        return 0L;
     }
 }
