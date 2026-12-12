@@ -9,8 +9,10 @@ public class PlanTrimestral extends Plan {
     public PlanTrimestral() {
     }
 
-    public PlanTrimestral(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, String estado, double porcentajeDescuento, int sesionesEvaluacion) {
-        super(idPlan, nombrePlan, precioBase, fechaInicio, estado);
+
+    public PlanTrimestral(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio,
+                          Cliente cliente, Estado estado, double porcentajeDescuento, int sesionesEvaluacion) {
+        super(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado);
         this.porcentajeDescuento = porcentajeDescuento;
         this.sesionesEvaluacion = sesionesEvaluacion;
     }
@@ -32,7 +34,18 @@ public class PlanTrimestral extends Plan {
     }
 
     @Override
+    public double calcularMontoTotal() {
+        // Calcula 3 meses aplicando el porcentaje de descuento correspondiente
+        return (precioBase * 3) * (1 - (porcentajeDescuento / 100.0));
+    }
+
+    @Override
     public LocalDate calcularFechaTermino() {
-        return null;
+        // Evita error si no hay fecha de inicio asignada
+        if (fechaInicio == null) {
+            return null;
+        }
+        // Suma 90 días a la fecha de inicio
+        return fechaInicio.plusDays(90);
     }
 }
