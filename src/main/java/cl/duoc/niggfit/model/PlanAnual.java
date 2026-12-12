@@ -9,8 +9,11 @@ public class PlanAnual extends Plan{
     public PlanAnual() {
     }
 
-    public PlanAnual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, String estado, int cuotaSinInteres, int pasesInvitado) {
-        super(idPlan, nombrePlan, precioBase, fechaInicio, estado);
+
+
+    public PlanAnual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio,
+                     Cliente cliente, Estado estado, int cuotaSinInteres, int pasesInvitado) {
+        super(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado);
         this.cuotaSinInteres = cuotaSinInteres;
         this.pasesInvitado = pasesInvitado;
     }
@@ -32,7 +35,18 @@ public class PlanAnual extends Plan{
     }
 
     @Override
+    public double calcularMontoTotal() {
+        // Calcula 12 meses con el 20% de descuento fijo
+        return (precioBase * 12) * 0.80;
+    }
+
+    @Override
     public LocalDate calcularFechaTermino() {
-        return null;
+        // Evita error si no hay fecha de inicio asignada
+        if (fechaInicio == null) {
+            return null;
+        }
+        // Suma 365 días a la fecha de inicio
+        return fechaInicio.plusDays(365);
     }
 }
