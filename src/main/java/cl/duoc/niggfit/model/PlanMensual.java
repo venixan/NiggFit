@@ -46,7 +46,7 @@ public class PlanMensual extends Plan{
             return null;
         }
         // Suma 30 días a la fecha de inicio
-        return fechaInicio.plusDays(30);
+        return fechaInicio.plusDays(30 + diasCongelamiento);
     }
 
     @Override
