@@ -133,15 +133,15 @@ public class PlanRepository {
 
     //Si el RUT no existe lo inserta; si ya existe, actualiza sus datos
     private void guardarCliente(Cliente c) throws SQLException {
-        String sql = "INSERT INTO cliente (rut, dv_rut, nombre_completo, telefono, correoElectronico) VALUES (?,?,?,?,?) "
+        String sql = "INSERT INTO cliente (rut, dv_rut, nombre_completo, telefono, correo) VALUES (?,?,?,?,?) "
                 + "ON DUPLICATE KEY UPDATE dv_rut=VALUES(dv_rut), nombre_completo=VALUES(nombre_completo), "
-                + "telefono=VALUES(telefono), correoElectronico=VALUES(correo)";
+                + "telefono=VALUES(telefono), correo=VALUES(correo)";
         PreparedStatement ps = coneLocal.prepareStatement(sql);
         ps.setInt(1, c.getRut());
         ps.setString(2, String.valueOf(c.getDvRut()));
         ps.setString(3, c.getNombreCompleto());
         ps.setInt(4, c.getTelefono());
-        ps.setString(5, c.getCorreoElectronico());
+        ps.setString(5, c.getCorreo());
         ps.executeUpdate();
     }
 
@@ -181,7 +181,7 @@ public class PlanRepository {
     // Convierte una fila de la base de datos en un objeto Java
     private Plan crearDesdeFila(ResultSet rs) throws SQLException {
         Cliente cliente = new Cliente(rs.getInt("rut"), rs.getString("dv_rut").charAt(0),
-                rs.getString("nombre_completo"), rs.getInt("telefono"), rs.getString("correoElectronico"));
+                rs.getString("nombre_completo"), rs.getInt("telefono"), rs.getString("correo"));
 
         String id = rs.getString("id_plan");
         String nombre = rs.getString("nombre_plan");
@@ -190,10 +190,10 @@ public class PlanRepository {
         Estado estado = buscarEstado(rs.getString("estado"));
         String tipo = rs.getString("tipo");
 
-        if (tipo.equals("MENSUAL")) {
+        if (tipo.equalsIgnoreCase("MENSUAL")) {
             return new PlanMensual(id, nombre, precio, inicio, cliente, estado,
                     rs.getString("renovacion_automatica"), rs.getDouble("costo_matricula"));
-        } else if (tipo.equals("TRIMESTRAL")) {
+        } else if (tipo.equalsIgnoreCase("TRIMESTRAL")) {
             return new PlanTrimestral(id, nombre, precio, inicio, cliente, estado,
                     rs.getDouble("porcentaje_descuento"), rs.getInt("sesiones_evaluacion"));
         } else {
@@ -209,6 +209,6 @@ public class PlanRepository {
                 return e;
             }
         }
-        return Estado.ACTIVO;
+        return Estado.PENDIENTE_DE_PAGO;
     }
 }

@@ -12,12 +12,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.sql.SQLException;
@@ -78,7 +73,8 @@ public class GimnasioController {
         // Cargo opciones iniciales en los ComboBox
         comboBoxNombrePlan.getItems().addAll("Plan Base", "Plan Full", "Plan Black");
         comboBoxEstado.getItems().addAll(Estado.values());
-        comboBoxEstado.setValue(Estado.ACTIVO);
+        //se le pone pendiente de pago ya que esa seria el estado inicial: el plan recien se registra y aun no se paga.
+        comboBoxEstado.setValue(Estado.PENDIENTE_DE_PAGO);
         comboBoxTipo.getItems().addAll("Mensual", "Trimestral", "Anual");
         comboBoxRenovacion.getItems().addAll("Sí", "No");
         comboBoxRenovacion.setValue("Sí");
@@ -102,6 +98,13 @@ public class GimnasioController {
             }
         });
     }
+    //Esto muestra una ventanita con un mensaje.
+    private void mostrarMensajito(String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.show();
+    }
 
     private void configurarTabla() {
         tableColumnIdPlan.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getIdPlan()));
@@ -124,24 +127,119 @@ public class GimnasioController {
 
     @FXML
     private void registrarPlan() {
-        String tipo = comboBoxTipo.getValue();
-        if (tipo == null) {
-            labelMensaje.setText("Elige un tipo de plan primero.");
-            return;
-        }
-
-        String id = textFieldIdPlan.getText().isEmpty() ? generarId() : textFieldIdPlan.getText();
-        Plan plan = crearPlan(id, tipo);
         try {
-            if (repository.agregarPlan(plan)) {
-                cargarPlanes();
-                limpiar();
-                labelMensaje.setText("Plan " + id + " registrado.");
-            } else {
-                labelMensaje.setText("No se pudo registrar. Revisa los datos y la consola.");
+            if (textFieldIdPlan.getText().isBlank() || tableViewPlanes.getSelectionModel().getSelectedItem() == null) {
+                labelMensaje.setText("Seleccione un plan de la tabla para modificar");
+                return;
             }
-        } catch (SQLException e) {
-            labelMensaje.setText("Error: " + e.getMessage());
+            if (textFieldRut.getText().isBlank() || textFieldDvRut.getText().isBlank() || textFieldNombreCompleto.getText().isBlank()
+                    || textFieldTelefono.getText().isBlank() || textFieldCorreo.getText().isBlank() || comboBoxNombrePlan.getValue() == null
+                    || textFieldPrecioBase.getText().isBlank() || datePickerFechaInicio.getValue() == null || comboBoxTipo.getValue() == null) {
+                labelMensaje.setText("Complete todos los campos obligatorios");
+                return;
+            }
+
+            int rut = Integer.parseInt(textFieldRut.getText().trim());
+            String dv = textFieldDvRut.getText().trim().toUpperCase();
+            String nombreCompleto = textFieldNombreCompleto.getText().trim();
+            int telefono = Integer.parseInt(textFieldTelefono.getText().trim());
+            String correo = textFieldCorreo.getText().trim();
+            String nombrePlan = comboBoxNombrePlan.getValue();
+            double precioBase = Double.parseDouble(textFieldPrecioBase.getText().trim());
+            LocalDate fechaInicio = datePickerFechaInicio.getValue();
+
+            String tipo = comboBoxTipo.getValue().toString();
+            if (rut < 1000000 || rut > 99999999) {
+                labelMensaje.setText("El RUT debe tener 7 dígitos");
+                return;
+            }
+            if (dv.length() != 1 || !"0123456789K".contains(dv)) {
+                labelMensaje.setText("El dígito verificador debe ser un número del 0 al 9 o K");
+                return;
+            }
+            if (nombreCompleto.length() < 5 || nombreCompleto.length() > 100) {
+                labelMensaje.setText("El nombre debe tener entre 5 y 100 caracteres");
+                return;
+            }
+            if (telefono < 900000000 || telefono > 999999999) {
+                labelMensaje.setText("El teléfono debe tener 9 dígitos y empezar con 9");
+                return;
+            }
+            if (!correo.contains("@") || !correo.endsWith(".cl")) {
+                labelMensaje.setText("El correo debe tener el formato usuario@dominio.cl");
+                return;
+            }
+            if (precioBase < 20000 || precioBase > 150000) {
+                labelMensaje.setText("El precio base debe estar entre 20000 y 150000");
+                return;
+            }
+            if (fechaInicio.isBefore(LocalDate.of(2026, 1, 1)) || fechaInicio.isAfter(LocalDate.now().plusYears(1))) {
+                labelMensaje.setText("La fecha de inicio debe estar entre 2026-01-01 y un año desde hoy");
+                return;
+            }
+
+            Cliente cliente = new Cliente(rut, dv.charAt(0), nombreCompleto, telefono, correo);
+            String idPlan = generarId();
+            Estado estado = Estado.PENDIENTE_DE_PAGO;
+
+            Plan plan;
+            if (tipo.equals("Mensual")) {
+                if (comboBoxRenovacion.getValue() == null || textFieldCostoMatricula.getText().isBlank()) {
+                    labelMensaje.setText("Ingrese la renovación y el costo de matrícula");
+                    return;
+                }
+                String renovacion = comboBoxRenovacion.getValue();
+                double costoMatricula = Double.parseDouble(textFieldCostoMatricula.getText());
+                if (costoMatricula < 0 || costoMatricula > 25000) {
+                    labelMensaje.setText("La matrícula debe estar entre 0 y 25000");
+                    return;
+                }
+                plan = new PlanMensual(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado, renovacion, costoMatricula);
+            } else if (tipo.equals("Trimestral")) {
+                if (textFieldPorcentajeDescuento.getText().isBlank() || textFieldSesionesEvaluacion.getText().isBlank()) {
+                    labelMensaje.setText("Ingrese el descuento y las sesiones de evaluación");
+                    return;
+                }
+                double porcentajeDescuento = Double.parseDouble(textFieldPorcentajeDescuento.getText());
+                int sesionesEvaluacion = Integer.parseInt(textFieldSesionesEvaluacion.getText());
+                if (porcentajeDescuento < 10 || porcentajeDescuento > 25) {
+                    labelMensaje.setText("El descuento debe estar entre 10 y 25");
+                    return;
+                }
+                if (sesionesEvaluacion < 1 || sesionesEvaluacion > 3) {
+                    labelMensaje.setText("Las sesiones de evaluación deben estar entre 1 y 3");
+                    return;
+                }
+                plan = new PlanTrimestral(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado, porcentajeDescuento, sesionesEvaluacion);
+            } else if (tipo.equals("Anual")) {
+                if (comboBoxCuotas.getValue() == null || textFieldPasesInvitado.getText().isBlank()) {
+                    labelMensaje.setText("Ingrese las cuotas y los pases de invitado");
+                    return;
+                }
+                int cuotasSinInteres = comboBoxCuotas.getValue();
+                int pasesInvitado = Integer.parseInt(textFieldPasesInvitado.getText());
+                if (pasesInvitado < 1 || pasesInvitado > 4) {
+                    labelMensaje.setText("Los pases de invitado deben estar entre 1 y 4");
+                    return;
+                }
+                plan = new PlanAnual(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado, cuotasSinInteres, pasesInvitado);
+            } else {
+                labelMensaje.setText("Tipo de plan no válido");
+                return;
+            }
+
+            boolean resp = new PlanRepository().agregarPlan(plan);
+            if (resp) {
+                mostrarMensajito("PLAN REGISTRADO");
+                limpiar();
+                cargarPlanes();
+            } else {
+                mostrarMensajito("PLAN NO REGISTRADO");
+            }
+        } catch (NumberFormatException e) {
+            labelMensaje.setText("Ingrese valores numéricos válidos");
+        } catch (Exception ex) {
+            labelMensaje.setText(ex.getMessage());
         }
     }
 
@@ -179,16 +277,17 @@ public class GimnasioController {
         }
         try {
             if (repository.eliminarPlan(seleccionado.getIdPlan())) {
+                mostrarMensajito("Plan Eliminado");
                 cargarPlanes();
                 limpiar();
-                labelMensaje.setText("Plan eliminado.");
             } else {
-                labelMensaje.setText("No se pudo eliminar. Revisa la consola.");
+                mostrarMensajito("No se pudo eliminar, Revisa la consola.");
             }
         } catch (SQLException e) {
             labelMensaje.setText("Error: " + e.getMessage());
         }
     }
+
 
     @FXML
     private void buscarPlan() {
@@ -231,7 +330,7 @@ public class GimnasioController {
         comboBoxNombrePlan.setValue(null);
         textFieldPrecioBase.clear();
         datePickerFechaInicio.setValue(LocalDate.now());
-        comboBoxEstado.setValue(Estado.ACTIVO);
+        comboBoxEstado.setValue(Estado.PENDIENTE_DE_PAGO);
         comboBoxTipo.setValue(null);
 
         comboBoxRenovacion.setValue("Sí");
@@ -308,7 +407,7 @@ public class GimnasioController {
             textFieldDvRut.setText(String.valueOf(c.getDvRut()));
             textFieldNombreCompleto.setText(c.getNombreCompleto());
             textFieldTelefono.setText(String.valueOf(c.getTelefono()));
-            textFieldCorreo.setText(c.getCorreoElectronico());
+            textFieldCorreo.setText(c.getCorreo());
         }
 
         if (plan instanceof PlanMensual) {
