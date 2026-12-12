@@ -48,4 +48,12 @@ public class PlanMensual extends Plan{
         // Suma 30 días a la fecha de inicio
         return fechaInicio.plusDays(30);
     }
+
+    @Override
+    public String toString(){
+        return super.toString() + "PlanMensual{" +
+                "renovacionAutomatica='" + renovacionAutomatica + '\'' +
+                ", costoMatricula=" + costoMatricula + '}';
+
+    }
 }

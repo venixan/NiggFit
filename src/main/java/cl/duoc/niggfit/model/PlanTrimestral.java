@@ -36,7 +36,7 @@ public class PlanTrimestral extends Plan {
     @Override
     public double calcularMontoTotal() {
         // Calcula 3 meses aplicando el porcentaje de descuento correspondiente
-        return (precioBase * 3) * (1 - (porcentajeDescuento / 100.0));
+        return (precioBase * 3) * (1 - porcentajeDescuento / 100);
     }
 
     @Override
@@ -47,5 +47,11 @@ public class PlanTrimestral extends Plan {
         }
         // Suma 90 días a la fecha de inicio
         return fechaInicio.plusDays(90);
+    }
+    @Override
+    public  String toString(){
+        return  super.toString()+ "PlanTrimestral"+"porcentajeDescuento=" + porcentajeDescuento +
+                ", sesionesEvaluacion=" + sesionesEvaluacion + '}';
+
     }
 }

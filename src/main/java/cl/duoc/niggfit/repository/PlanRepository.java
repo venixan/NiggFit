@@ -133,9 +133,9 @@ public class PlanRepository {
 
     //Si el RUT no existe lo inserta; si ya existe, actualiza sus datos
     private void guardarCliente(Cliente c) throws SQLException {
-        String sql = "INSERT INTO cliente (rut, dv_rut, nombre_completo, telefono, correo) VALUES (?,?,?,?,?) "
+        String sql = "INSERT INTO cliente (rut, dv_rut, nombre_completo, telefono, correoElectronico) VALUES (?,?,?,?,?) "
                 + "ON DUPLICATE KEY UPDATE dv_rut=VALUES(dv_rut), nombre_completo=VALUES(nombre_completo), "
-                + "telefono=VALUES(telefono), correo=VALUES(correo)";
+                + "telefono=VALUES(telefono), correoElectronico=VALUES(correo)";
         PreparedStatement ps = coneLocal.prepareStatement(sql);
         ps.setInt(1, c.getRut());
         ps.setString(2, String.valueOf(c.getDvRut()));
@@ -181,7 +181,7 @@ public class PlanRepository {
     // Convierte una fila de la base de datos en un objeto Java
     private Plan crearDesdeFila(ResultSet rs) throws SQLException {
         Cliente cliente = new Cliente(rs.getInt("rut"), rs.getString("dv_rut").charAt(0),
-                rs.getString("nombre_completo"), rs.getInt("telefono"), rs.getString("correo"));
+                rs.getString("nombre_completo"), rs.getInt("telefono"), rs.getString("correoElectronico"));
 
         String id = rs.getString("id_plan");
         String nombre = rs.getString("nombre_plan");

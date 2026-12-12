@@ -91,4 +91,26 @@ public abstract class Plan implements Gestionable{
         long dias = fechaTermino.toEpochDay() - hoy.toEpochDay();
         return dias < 0 ? 0 : dias; // Si ya venció, devuelve 0 días restantes
     }
+
+    public double getMontoTotal(){
+        return calcularMontoTotal();
+    }
+    public LocalDate getFechaTermino() {
+        return calcularFechaTermino();
+    }
+    public long getDiasRestantes() {
+        return calcularDiasRestantes();
+    }
+    //Esto es para que sea legible y no de nombres raros
+    @Override
+    public String toString() {
+        return "Plan{" +
+                "idPlan='" + idPlan + '\'' +
+                ", nombrePlan='" + nombrePlan + '\'' +
+                ", precioBase=" + precioBase +
+                ", fechaInicio=" + fechaInicio +
+                ", estado=" + estado +
+                ", cliente=" + cliente +
+                '}';
+    }
 }

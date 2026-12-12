@@ -49,4 +49,10 @@ public class PlanAnual extends Plan{
         // Suma 365 días a la fecha de inicio
         return fechaInicio.plusDays(365);
     }
+    @Override
+    public String toString() {
+        return super.toString() + "PlanAnual{" +
+                "cuotasSinInteres=" + cuotaSinInteres +
+                ", pasesInvitado=" + pasesInvitado + '}';
+    }
 }

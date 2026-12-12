@@ -57,9 +57,11 @@ package cl.duoc.niggfit.model;
             this.correoElectronico = correoElectronico;
         }
 
-        @Override
-        public String toString() {
-            return nombreCompleto + " (" + rut + "-" + dvRut + ")";
-        }
+        //Muestra a cliente en la tabla para que se lea mejor, (rut dv - nombre completo)
+            @Override
+            public String toString() {
+                return rut + "-" + dvRut + " " + nombreCompleto;
+            }
+
     }
 
