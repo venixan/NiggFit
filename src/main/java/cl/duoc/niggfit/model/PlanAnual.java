@@ -47,7 +47,7 @@ public class PlanAnual extends Plan{
             return null;
         }
         // Suma 365 días a la fecha de inicio
-        return fechaInicio.plusDays(365);
+        return fechaInicio.plusDays(365 + diasCongelamiento);
     }
     @Override
     public String toString() {

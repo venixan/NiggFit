@@ -46,7 +46,7 @@ public class PlanTrimestral extends Plan {
             return null;
         }
         // Suma 90 días a la fecha de inicio
-        return fechaInicio.plusDays(90);
+        return fechaInicio.plusDays(90 + diasCongelamiento);
     }
     @Override
     public  String toString(){

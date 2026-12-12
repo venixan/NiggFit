@@ -9,6 +9,7 @@ public abstract class Plan implements Gestionable{
     protected LocalDate fechaInicio;
     protected Cliente cliente;
     protected Estado estado;
+    protected int diasCongelamiento;
 
     public Plan() {
     }
@@ -68,6 +69,14 @@ public abstract class Plan implements Gestionable{
 
     public void setEstado(Estado estado) {
         this.estado = estado;
+    }
+
+    public int getDiasCongelamiento() {
+        return diasCongelamiento;
+    }
+
+    public void setDiasCongelamiento(int diasCongelamiento) {
+        this.diasCongelamiento = diasCongelamiento;
     }
 
 

@@ -303,7 +303,7 @@ public class GimnasioController {
 
             String tipo = comboBoxTipo.getValue().toString();
             if (rut < 1000000 || rut > 99999999) {
-                labelMensaje.setText("El RUT debe tener 7 dígitos");
+                labelMensaje.setText("El RUT debe tener 7 u 8 dígitos");
                 return;
             }
             if (dv.length() != 1 || !"0123456789K".contains(dv)) {
