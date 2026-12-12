@@ -1,7 +1,6 @@
 package cl.duoc.niggfit.model;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public abstract class Plan implements Gestionable{
     protected String idPlan;
@@ -69,5 +68,27 @@ public abstract class Plan implements Gestionable{
 
     public void setEstado(Estado estado) {
         this.estado = estado;
+    }
+
+
+    // Método abstracto
+    // Calcula el monto total del plan; cada subclase define su propia fórmula (precio, matrícula o descuentos).
+    public abstract double calcularMontoTotal();
+
+
+    // Calcula la fecha en que vence el plan; cada subclase suma los días que corresponden a su duración.
+    //1. Valida que fechaInicio y fechaTermino no sean null para evitar NullPointerException.
+    //2. Obtiene la fecha de término llamando a calcularFechaTermino() (polimorfismo según el plan).
+    //3. Convierte ambas fechas a días desde el 1970-01-01 con toEpochDay() y resta: término - hoy.
+    //4. Si el resultado es negativo (plan vencido), devuelve 0L; si está vigente, devuelve los días que faltan.
+    @Override
+    public Long calcularDiasRestantes() {
+        LocalDate hoy = LocalDate.now();
+        LocalDate fechaTermino = calcularFechaTermino();
+        if (fechaTermino == null) {
+            return 0L;
+        }
+        long dias = fechaTermino.toEpochDay() - hoy.toEpochDay();
+        return dias < 0 ? 0 : dias; // Si ya venció, devuelve 0 días restantes
     }
 }

@@ -9,8 +9,10 @@ public class PlanMensual extends Plan{
     public PlanMensual() {
     }
 
-    public PlanMensual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio, String estado, String renovacionAutomatica, double costoMatricula) {
-        super(idPlan, nombrePlan, precioBase, fechaInicio, estado);
+
+    public PlanMensual(String idPlan, String nombrePlan, double precioBase, LocalDate fechaInicio,
+                       Cliente cliente, Estado estado, String renovacionAutomatica, double costoMatricula) {
+        super(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado);
         this.renovacionAutomatica = renovacionAutomatica;
         this.costoMatricula = costoMatricula;
     }
@@ -32,7 +34,18 @@ public class PlanMensual extends Plan{
     }
 
     @Override
+    public double calcularMontoTotal() {
+        // Suma el precio base del mes más el costo de matrícula
+        return precioBase + costoMatricula;
+    }
+
+    @Override
     public LocalDate calcularFechaTermino() {
-        return null;
+        // Evita error si no hay fecha de inicio asignada
+        if (fechaInicio == null) {
+            return null;
+        }
+        // Suma 30 días a la fecha de inicio
+        return fechaInicio.plusDays(30);
     }
 }
