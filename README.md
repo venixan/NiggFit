@@ -25,11 +25,8 @@ Cada fila de la tabla se distingue por el estado del plan:
 amarillo (Pendiente de Pago), verde (Activo) y gris (Finalizado).
 
 ## Cómo ejecutar
-1. Tener instalados JDK 17 o superior y MySQL (puerto 3306).
-2. Ejecutar `src/main/java/cl/duoc/niggfit/database/niggfit.sql`.
-   **Atención:** el script borra y vuelve a crear la base `niggfit`.
-3. Ajustar usuario y contraseña de MySQL en `utils/Conexion.java`.
-4. En la carpeta del proyecto, ejecutar `.\mvnw.cmd clean javafx:run`.
+Primero ejecutar `niggfit.sql` en MySQL y revisar la contraseña en `Conexion.java`. 
+Después abrir el proyecto en IntelliJ y correr `App`. :) 
 
 ## Modelo de datos
 ![MER](src/main/java/cl/duoc/niggfit/database/MerNiggFit.png)
