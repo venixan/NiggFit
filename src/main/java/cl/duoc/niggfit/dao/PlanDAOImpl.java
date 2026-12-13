@@ -74,7 +74,9 @@ public class PlanDAOImpl implements PlanDAO{
         }catch (Exception ex){
             System.err.println(ex.getMessage());
         }finally {
-
+            if (coneLocal !=null){
+                coneLocal.close();
+            }
         }
         return p;
     }

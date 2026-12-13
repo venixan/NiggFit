@@ -45,7 +45,8 @@ public class PlanMensual extends Plan{
         if (fechaInicio == null) {
             return null;
         }
-        // Suma 30 días a la fecha de inicio
+        // Calcula la fecha en que termina el plan: suma a la fecha de inicio los días base
+        //del tipo de plan (30, 90 o 365) más los días de congelamiento.
         return fechaInicio.plusDays(30 + diasCongelamiento);
     }
 
