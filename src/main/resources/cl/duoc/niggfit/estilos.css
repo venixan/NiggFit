@@ -76,6 +76,17 @@
 .table-row-cell {
     -fx-cell-size: 32px;
 }
+/* I2: color de fila según el estado del plan */
+.table-row-cell.fila-pendiente {
+    -fx-background-color: #fef3c7;
+}
+.table-row-cell.fila-activo {
+    -fx-background-color: #dcfce7;
+}
+.table-row-cell.fila-finalizado {
+    -fx-background-color: #e2e8f0;
+    -fx-opacity: 0.85;
+}
 .table-row-cell:selected {
     -fx-background-color: #6366f1;
 }

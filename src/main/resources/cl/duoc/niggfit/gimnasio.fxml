@@ -68,6 +68,9 @@
                 <Label text="Estado" />
                 <ComboBox fx:id="comboBoxEstado" maxWidth="Infinity" />
 
+                <Label text="Días de congelamiento" />
+                <TextField fx:id="textFieldDiasCongelamiento" promptText="0 a 30" />
+
                 <Label text="Tipo de plan" />
                 <ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" promptText="Seleccione tipo" />
 

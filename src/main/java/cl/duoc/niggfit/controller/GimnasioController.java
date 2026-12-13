@@ -119,6 +119,7 @@ public class GimnasioController {
         datePickerFechaInicio.setValue(LocalDate.now());
 
         configurarTabla();
+        configurarColorPorEstado();
         tableViewPlanes.setItems(datosTabla);
         cargarPlanes();
         textFieldIdPlan.setText(generarId());
@@ -162,6 +163,28 @@ public class GimnasioController {
         });
         tableColumnMontoTotal.setCellValueFactory(cell ->
                 new SimpleStringProperty("$" + Math.round(cell.getValue().calcularMontoTotal())));
+    }
+    // I2: cada fila de la tabla toma un color según el estado del plan.
+    // JavaFX reutiliza las filas al hacer scroll o recargar, por eso primero
+    // se quitan los estilos anteriores y después se pone el que corresponde.
+    private void configurarColorPorEstado() {
+        tableViewPlanes.setRowFactory(tabla -> new TableRow<Plan>() {
+            @Override
+            protected void updateItem(Plan plan, boolean vacia) {
+                super.updateItem(plan, vacia);
+                getStyleClass().removeAll("fila-pendiente", "fila-activo", "fila-finalizado");
+                if (vacia || plan == null || plan.getEstado() == null) {
+                    return;
+                }
+                if (plan.getEstado() == Estado.PENDIENTE_DE_PAGO) {
+                    getStyleClass().add("fila-pendiente");
+                } else if (plan.getEstado() == Estado.ACTIVO) {
+                    getStyleClass().add("fila-activo");
+                } else if (plan.getEstado() == Estado.FINALIZADO) {
+                    getStyleClass().add("fila-finalizado");
+                }
+            }
+        });
     }
 
     @FXML
