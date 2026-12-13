@@ -28,8 +28,6 @@ public class PlanDAOImpl implements PlanDAO{
             if (res == 1 ){
                 inserto = true;
             }
-        }catch (Exception ex){
-            System.err.println(ex.getMessage());
         }finally {
             if (coneLocal != null){
                 coneLocal.close();
@@ -49,8 +47,6 @@ public class PlanDAOImpl implements PlanDAO{
             while (rs.next()){
                 planes.add(crearDesdeFila(rs));
             }
-        }catch (Exception ex){
-            System.err.println(ex.getMessage());
         }finally {
             if (coneLocal !=null){
                 coneLocal.close();
@@ -71,8 +67,6 @@ public class PlanDAOImpl implements PlanDAO{
             while (rs.next()){
                 p = crearDesdeFila(rs);
             }
-        }catch (Exception ex){
-            System.err.println(ex.getMessage());
         }finally {
             if (coneLocal !=null){
                 coneLocal.close();
@@ -93,8 +87,6 @@ public class PlanDAOImpl implements PlanDAO{
             if (res==1){
                 resp = true;
             }
-        }catch (Exception ex){
-            System.err.println(ex.getMessage());
         }finally {
             if (coneLocal !=null){
                 coneLocal.close();
@@ -118,8 +110,6 @@ public class PlanDAOImpl implements PlanDAO{
             if (res ==1){
                 modifico = true;
             }
-        }catch (Exception ex){
-            System.err.println(ex.getMessage());
         }finally {
             if (coneLocal != null){
                 coneLocal.close();

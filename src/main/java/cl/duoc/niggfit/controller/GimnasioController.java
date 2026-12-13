@@ -184,7 +184,7 @@ public class GimnasioController {
 
             String tipo = comboBoxTipo.getValue().toString();
             if (rut < 1000000 || rut > 99999999) {
-                labelMensaje.setText("El RUT debe tener 7 dígitos");
+                labelMensaje.setText("El RUT debe tener 7 u 8 dígitos");
                 return;
             }
             if (dv.length() != 1 || !"0123456789K".contains(dv)) {
@@ -199,8 +199,12 @@ public class GimnasioController {
                 labelMensaje.setText("El teléfono debe tener 9 dígitos y empezar con 9");
                 return;
             }
-            if (!correo.contains("@") || !correo.endsWith(".cl")) {
-                labelMensaje.setText("El correo debe tener el formato usuario@dominio.cl");
+            if (!correo.contains("@") || !(correo.endsWith(".cl") || correo.endsWith(".com"))) {
+                labelMensaje.setText("El correo debe tener el formato usuario@dominio.cl o usuario@dominio.com");
+                return;
+            }
+            if (correo.indexOf("@") < 1) {
+                labelMensaje.setText("El correo debe tener texto antes del @");
                 return;
             }
             if (precioBase < 20000 || precioBase > 150000) {
@@ -318,8 +322,12 @@ public class GimnasioController {
                 labelMensaje.setText("El teléfono debe tener 9 dígitos y empezar con 9");
                 return;
             }
-            if (!correo.contains("@") || !correo.endsWith(".cl")) {
-                labelMensaje.setText("El correo debe tener el formato usuario@dominio.cl");
+            if (!correo.contains("@") || !(correo.endsWith(".cl") || correo.endsWith(".com"))) {
+                labelMensaje.setText("El correo debe tener el formato usuario@dominio.cl o usuario@dominio.com");
+                return;
+            }
+            if (correo.indexOf("@") < 1) {
+                labelMensaje.setText("El correo debe tener texto antes del @");
                 return;
             }
             if (precioBase < 20000 || precioBase > 150000) {
@@ -395,7 +403,7 @@ public class GimnasioController {
         } catch (Exception ex) {
             labelMensaje.setText(ex.getMessage());
         }
-        labelMensaje.setText("Selecciona un plan en la tabla para modificar.");
+
     }
 
     @FXML
