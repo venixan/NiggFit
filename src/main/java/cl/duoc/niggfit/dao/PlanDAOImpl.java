@@ -27,6 +27,7 @@ public class PlanDAOImpl implements PlanDAO{
             int res = ps.executeUpdate();
             if (res == 1 ){
                 inserto = true;
+
             }
         }finally {
             if (coneLocal != null){
@@ -116,6 +117,27 @@ public class PlanDAOImpl implements PlanDAO{
             }
         }
         return modifico;
+    }
+    // R2: cuenta cuántos planes tiene un cliente (según su RUT) en la base de datos.
+    // El Repository usa este número para revisar si el cliente ya llegó al límite de planes :v
+    @Override
+    public int contarPlanesPorCliente(int rut) throws SQLException {
+        int cantidad = 0;
+        try {
+            coneLocal = new Conexion().getCone();
+            String sql = "SELECT COUNT(*) FROM plan WHERE rut_cliente=?";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ps.setInt(1, rut);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                cantidad = rs.getInt(1);
+            }
+        } finally {
+            if (coneLocal != null) {
+                coneLocal.close();
+            }
+        }
+        return cantidad;
     }
     //si el rut no existe lo inserta, pero si ya existe actualiza sus datos rspectivos.
     private void guardarCliente(Cliente c) throws SQLException{

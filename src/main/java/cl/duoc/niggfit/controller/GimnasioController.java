@@ -19,6 +19,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import cl.duoc.niggfit.exception.ReglaNegocioException;
 
 public class GimnasioController {
 
@@ -266,7 +267,7 @@ public class GimnasioController {
                 return;
             }
 
-            boolean resp = new PlanRepository().agregarPlan(plan);
+            boolean resp = repository.agregarPlan(plan);
             if (resp) {
                 mostrarMensajito("PLAN REGISTRADO");
                 limpiar();
@@ -276,6 +277,8 @@ public class GimnasioController {
             }
         } catch (NumberFormatException e) {
             labelMensaje.setText("Ingrese valores numéricos válidos");
+        } catch (ReglaNegocioException e) {
+                labelMensaje.setText(e.getMessage());
         } catch (Exception ex) {
             labelMensaje.setText(ex.getMessage());
         }
@@ -390,7 +393,7 @@ public class GimnasioController {
                 return;
             }
 
-            boolean resp = new PlanRepository().modificarPlan(plan);
+            boolean resp = repository.modificarPlan(plan);
             if (resp) {
                 mostrarMensajito("PLAN MODIFICADO");
                 cargarPlanes();
@@ -400,6 +403,8 @@ public class GimnasioController {
             }
         } catch (NumberFormatException e) {
             labelMensaje.setText("Ingrese valores numéricos válidos");
+        }catch (ReglaNegocioException e) {
+            labelMensaje.setText(e.getMessage());
         } catch (Exception ex) {
             labelMensaje.setText(ex.getMessage());
         }
