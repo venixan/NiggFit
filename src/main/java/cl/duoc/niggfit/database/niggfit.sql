@@ -1,7 +1,9 @@
+
 DROP DATABASE IF EXISTS niggfit;
-CREATE DATABASE niggfit;
+CREATE DATABASE niggfit CHARACTER SET utf8mb4;
 
 USE niggfit;
+
 
 CREATE TABLE cliente(
     rut INT PRIMARY KEY,
@@ -9,7 +11,11 @@ CREATE TABLE cliente(
     nombre_completo VARCHAR(100) NOT NULL,
     telefono INT NOT NULL,
     correo VARCHAR(100) NOT NULL
-   );
+);
+
+-- Una sola tabla para los tres tipos de plan (MENSUAL, TRIMESTRAL, ANUAL):
+-- las columnas propias de cada tipo quedan en NULL cuando no corresponden.
+-- dias_congelamiento es un dato común a los tres tipos (0 a 30) y alarga la fecha de término.
 CREATE TABLE plan(
     id_plan VARCHAR(8) PRIMARY KEY,
     nombre_plan VARCHAR(20) NOT NULL,

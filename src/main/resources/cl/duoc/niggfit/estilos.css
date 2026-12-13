@@ -87,7 +87,10 @@
     -fx-background-color: #e2e8f0;
     -fx-opacity: 0.85;
 }
-.table-row-cell:selected {
+.table-row-cell:selected,
+.table-row-cell.fila-pendiente:selected,
+.table-row-cell.fila-activo:selected,
+.table-row-cell.fila-finalizado:selected {
     -fx-background-color: #6366f1;
 }
 

@@ -47,6 +47,8 @@ public class GimnasioController {
     @FXML
     private ComboBox<Estado> comboBoxEstado;
     @FXML
+    private TextField textFieldDiasCongelamiento;
+    @FXML
     private ComboBox<String> comboBoxTipo;
 
     @FXML
@@ -239,6 +241,14 @@ public class GimnasioController {
                 labelMensaje.setText("La fecha de inicio debe estar entre 2026-01-01 y un año desde hoy");
                 return;
             }
+            int diasCongelamiento = 0;
+            if (!textFieldDiasCongelamiento.getText().isBlank()) {
+                diasCongelamiento = Integer.parseInt(textFieldDiasCongelamiento.getText().trim());
+            }
+            if (diasCongelamiento < 0 || diasCongelamiento > 30) {
+                labelMensaje.setText("Los días de congelamiento deben estar entre 0 y 30");
+                return;
+            }
 
             Cliente cliente = new Cliente(rut, dv.charAt(0), nombreCompleto, telefono, correo);
             String idPlan = generarId();
@@ -290,6 +300,7 @@ public class GimnasioController {
                 return;
             }
 
+            plan.setDiasCongelamiento(diasCongelamiento);
             boolean resp = repository.agregarPlan(plan);
             if (resp) {
                 mostrarMensajito("PLAN REGISTRADO");
@@ -364,6 +375,14 @@ public class GimnasioController {
                 labelMensaje.setText("La fecha de inicio debe estar entre 2026-01-01 y un año desde hoy");
                 return;
             }
+            int diasCongelamiento = 0;
+            if (!textFieldDiasCongelamiento.getText().isBlank()) {
+                diasCongelamiento = Integer.parseInt(textFieldDiasCongelamiento.getText().trim());
+            }
+            if (diasCongelamiento < 0 || diasCongelamiento > 30) {
+                labelMensaje.setText("Los días de congelamiento deben estar entre 0 y 30");
+                return;
+            }
 
             Cliente cliente = new Cliente(rut, dv.charAt(0), nombreCompleto, telefono, correo);
             // Al modificar se mantiene el mismo ID y se usa el estado elegido en el combo
@@ -415,7 +434,7 @@ public class GimnasioController {
                 labelMensaje.setText("Tipo de plan no válido");
                 return;
             }
-
+            plan.setDiasCongelamiento(diasCongelamiento);
             boolean resp = repository.modificarPlan(plan);
             if (resp) {
                 mostrarMensajito("PLAN MODIFICADO");
@@ -497,6 +516,7 @@ public class GimnasioController {
         textFieldPrecioBase.clear();
         datePickerFechaInicio.setValue(LocalDate.now());
         comboBoxEstado.setValue(Estado.PENDIENTE_DE_PAGO);
+        textFieldDiasCongelamiento.setText("0");
         comboBoxTipo.setValue(null);
 
         comboBoxRenovacion.setValue("Sí");
@@ -528,36 +548,6 @@ public class GimnasioController {
         }
     }
 
-    private Plan crearPlan(String idPlan, String tipo) {
-        int rut = aEntero(textFieldRut.getText());
-        char dv = textFieldDvRut.getText().trim().isEmpty()
-                ? '0'
-                : Character.toUpperCase(textFieldDvRut.getText().trim().charAt(0));
-        String nombreCliente = textFieldNombreCompleto.getText().trim();
-        int telefono = aEntero(textFieldTelefono.getText());
-        String correo = textFieldCorreo.getText().trim();
-
-        Cliente cliente = new Cliente(rut, dv, nombreCliente, telefono, correo);
-
-        String nombrePlan = comboBoxNombrePlan.getValue() != null ? comboBoxNombrePlan.getValue() : "Plan";
-        double precioBase = aDecimal(textFieldPrecioBase.getText());
-        LocalDate fechaInicio = datePickerFechaInicio.getValue() != null ? datePickerFechaInicio.getValue() : LocalDate.now();
-        Estado estado = comboBoxEstado.getValue() != null ? comboBoxEstado.getValue() : Estado.ACTIVO;
-
-        if (tipo.equalsIgnoreCase("Mensual")) {
-            String renovacion = comboBoxRenovacion.getValue() != null ? comboBoxRenovacion.getValue() : "No";
-            double matricula = aDecimal(textFieldCostoMatricula.getText());
-            return new PlanMensual(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado, renovacion, matricula);
-        } else if (tipo.equalsIgnoreCase("Trimestral")) {
-            double descuento = aDecimal(textFieldPorcentajeDescuento.getText());
-            int sesiones = aEntero(textFieldSesionesEvaluacion.getText());
-            return new PlanTrimestral(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado, descuento, sesiones);
-        } else {
-            int cuotas = comboBoxCuotas.getValue() != null ? comboBoxCuotas.getValue() : 1;
-            int pases = aEntero(textFieldPasesInvitado.getText());
-            return new PlanAnual(idPlan, nombrePlan, precioBase, fechaInicio, cliente, estado, cuotas, pases);
-        }
-    }
 
     private void cargarDatosEnFormulario(Plan plan) {
         textFieldIdPlan.setText(plan.getIdPlan());
@@ -565,6 +555,7 @@ public class GimnasioController {
         textFieldPrecioBase.setText(String.valueOf(plan.getPrecioBase()));
         datePickerFechaInicio.setValue(plan.getFechaInicio());
         comboBoxEstado.setValue(plan.getEstado());
+        textFieldDiasCongelamiento.setText(String.valueOf(plan.getDiasCongelamiento()));
         comboBoxTipo.setValue(tipoDePlan(plan));
 
         Cliente c = plan.getCliente();
